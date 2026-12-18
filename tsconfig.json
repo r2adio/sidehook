@@ -1,26 +1,27 @@
 {
 	"compilerOptions": {
-		"target": "es2024",
-		"lib": ["es2024"],
-		"module": "esnext",
-		"moduleResolution": "bundler",
-		"moduleDetection": "force",
-
-		"noEmit": true,
-		"allowImportingTsExtensions": true,
-		"verbatimModuleSyntax": true,
-		"isolatedModules": true,
-		"resolveJsonModule": true,
-
-		"strict": true,
-		"noFallthroughCasesInSwitch": true,
-		"noUncheckedIndexedAccess": true,
-		"noImplicitOverride": true,
+		/* Base Options: */
+		"esModuleInterop": true,
 		"skipLibCheck": true,
-
-		"types": ["./worker-configuration.d.ts", "node"],
-		"paths": { "@/*": ["./src/*"] }
+		"target": "es2024",
+		"verbatimModuleSyntax": false,
+		"allowJs": true,
+		"resolveJsonModule": true,
+		"moduleDetection": "force",
+		/* Strictness */
+		"strict": true,
+		"noUncheckedIndexedAccess": true,
+		/* If NOT transpiling with TypeScript: */
+		"moduleResolution": "Bundler",
+		"module": "es2022",
+		"noEmit": true,
+		"lib": ["es2024"],
+		"types": [
+			"./worker-configuration.d.ts",
+			"@types/node",
+			"node"
+		]
 	},
-	"include": ["worker-configuration.d.ts", "src/**/*.ts", "tests/**/*.ts"],
-	"exclude": ["node_modules"]
+	"exclude": ["node_modules", "dist", "tests"],
+	"include": ["src", "worker-configuration.d.ts"]
 }
